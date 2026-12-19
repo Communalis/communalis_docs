@@ -2,11 +2,12 @@
 
 Un outil est une fonction que Communalis peut appeler pour chercher, calculer ou agir. **Chaque outil est décrit par une fiche YAML**, relue en revue de code, comme les fiches de branchement des solutions ([ADR 0010](/adr/0010-moteur-commun-et-norme-de-branchement)). De cette seule fiche, le moteur tire trois choses : l'outil proposé au modèle de langue, une adresse REST que les solutions peuvent appeler directement, et plus tard l'outil MCP.
 
-```
-tools/<nom>.yml  ──►  outil LangGraph (nom, description, schéma)  ──►  agent
-                 ──►  POST /v2/tools/<nom>:invoke                   ──►  solutions
-                 ──►  outil MCP (plus tard)                         ──►  agents externes
-                 ──►  tests générés (schéma, exemples, refus)       ──►  CI
+```mermaid
+flowchart LR
+  fiche["<b>tools/nom.yml</b><br/>fiche d'outil"] --> agent["<b>Outil LangGraph</b><br/>nom, description, schéma"]
+  fiche --> rest["<b>POST /v2/tools/nom:invoke</b><br/>pour les solutions"]
+  fiche -.-> mcp["<b>Outil MCP</b><br/>plus tard"]
+  fiche --> tests["<b>Tests générés</b><br/>schéma, exemples, refus"]
 ```
 
 ## La fiche standard

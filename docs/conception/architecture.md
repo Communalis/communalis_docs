@@ -2,7 +2,100 @@
 
 Communalis v1 est un service unique, découpé en huit couches. Une demande descend de la porte d'entrée jusqu'aux données, la réponse remonte, vérifiée, traduite et dite à voix haute si besoin. Chaque couche a une seule responsabilité et peut être remplacée sans toucher aux autres.
 
-<a href="/diagrams/flux-communalis.svg" target="_blank" rel="noopener"><img class="diagram" src="/diagrams/flux-communalis.svg" alt="Flux d'une demande dans Communalis v1 à travers huit couches" /></a>
+```mermaid
+flowchart TB
+  subgraph C1["C1 · Portes d'entrée"]
+    direction TB
+    sol["<b>Solutions</b><br/>PLUS, SysWoe, SCoPE, Kiosk"]
+    central["<b>Communalis central</b><br/>web, comptes propres"]
+    micro["<b>Micro</b><br/>français ou éwé"]
+  end
+
+  subgraph C2["C2 · Accès et sécurité"]
+    direction LR
+    caddy["<b>Caddy</b><br/>TLS"] --> fastapi["<b>FastAPI</b><br/>validation"]
+    fastapi --> authn["<b>Authentification</b><br/>clé, jeton délégué"]:::secu
+    authn --> quotas["<b>Quotas</b><br/>budgets"]:::secu
+    quotas --> audit["<b>Audit</b><br/>sans contenu"]:::secu
+  end
+
+  subgraph C3["C3 · Entrée multimodale"]
+    direction LR
+    asr["<b>ASR</b><br/>voix → texte"] --> langue["<b>Langue</b><br/>français, éwé"]
+    langue --> trin["<b>Traduction</b><br/>éwé → français"]
+  end
+
+  subgraph C4["C4 · Orchestrateur LangGraph"]
+    direction TB
+    ctx["<b>Charger le contexte</b><br/>STM, fiche, prompt"] --> gf["<b>Garde-fous</b><br/>lignes rouges"]:::secu
+    gf --> rt["<b>Routeur</b><br/>règles, petit modèle"]:::mixte
+    rt --> direct["<b>Réponse directe</b>"]:::mixte
+    rt --> agent["<b>Agent à outils</b><br/>4 pas au plus"]:::modele
+    rt --> action["<b>Action</b><br/>après confirmation"]:::secu
+    direct --> verif["<b>Vérification</b><br/>sources, nombres, dates"]:::secu
+    agent --> verif
+    action --> verif
+    verif --> comp["<b>Composer</b>"]
+  end
+
+  subgraph C5["C5 · Outils, déclarés par fiche"]
+    direction TB
+    t1["<b>Connaissance et données</b><br/>repondre, chercher, orienter,<br/>rapprocher, composer"]
+    t2["<b>Monde réel et langues</b><br/>etat_capteurs, traduire,<br/>transcrire, dire"]
+    t3["<b>Actions et externe</b><br/>reserver_outil, meteo"]:::secu
+    t3 -.-> ext["<b>API des solutions · Open-Meteo</b><br/>jeton délégué · réseau, cache"]:::ext
+  end
+
+  subgraph C6["C6 · Modèles locaux"]
+    direction TB
+    ollama["<b>Ollama</b><br/>modèle principal,<br/>petit modèle de routage"]:::modele
+    emb["<b>Embeddings</b><br/>reranker en option"]
+    speech["<b>Service speech</b><br/>ASR, traduction, synthèse"]
+  end
+
+  subgraph C7["C7 · Données et mémoire · PostgreSQL + pgvector, sous RLS"]
+    direction TB
+    knowledge["<b>knowledge</b> · LTM<br/>documents, vecteurs"] ~~~ memory["<b>memory</b> · STM<br/>conversations, 7 jours"]
+    metier["<b>metier</b> · LTM<br/>référentiel, modélisation"] ~~~ authdb["<b>auth</b><br/>clés, comptes"]
+    iot["<b>iot</b><br/>relevés, agrégats"] ~~~ auditdb["<b>audit</b><br/>sans contenu"]
+  end
+
+  subgraph C8["C8 · Perception"]
+    direction LR
+    sim["<b>Simulateur</b><br/>Python"] --> mqtt["<b>Mosquitto</b><br/>MQTT, ACL"]
+    kits["<b>Kits SCoPE</b><br/>LoRa"]:::ext -.-> mqtt
+    mqtt --> ingestion["<b>Ingestion</b><br/>validation, anomalies"]
+  end
+
+  subgraph S["Sortie · la réponse remonte vers la porte d'entrée"]
+    direction LR
+    trout["<b>Traduction</b><br/>français → éwé"] --> tts["<b>Synthèse vocale</b>"]
+    tts --> sse["<b>Flux SSE</b><br/>étapes, jetons, sources"]
+    sse --> aff["<b>Affichage</b><br/>« traduit automatiquement »"]
+  end
+
+  C1 -->|"clé de la solution + jeton de la personne"| C2
+  C2 -->|"contexte d'appel"| C3
+  C3 -->|"question en français"| C4
+  C4 -->|"appel d'outil validé"| C5
+  C5 -->|"embeddings, voix"| C6
+  C4 -.->|"inférence"| C6
+  C6 ~~~ C7
+  C5 -->|"requêtes préparées"| C7
+  C7 ~~~ C8
+  C8 -->|"relevés validés"| C7
+  C8 ~~~ S
+  C4 -->|"réponse vérifiée"| S
+
+  classDef secu stroke:#B3261E,stroke-width:2px
+  classDef modele fill:#F8E7A0,color:#15140F
+  classDef mixte fill:#FBF1C6,color:#15140F
+  classDef ext stroke-dasharray:5 4
+  style C4 fill:#F8E7A0,stroke:#CFC3A4
+  style S fill:#FFFCF3,stroke:#15140F
+```
+
+*Bouton **Agrandir** : diagramme à taille réelle. [Version imprimable (SVG)](/diagrams/flux-communalis.svg).*
 
 ## Les couches
 
@@ -44,7 +137,30 @@ Le texte d'origine et sa traduction circulent ensemble : la réponse affiche « 
 
 **Rôle** : décider quoi faire de la demande, appeler les outils dans le bon ordre, et garantir les garde-fous. C'est un **graphe LangGraph** à état explicite, pas une boucle libre.
 
-<a href="/diagrams/graphe-orchestrateur.svg" target="_blank" rel="noopener"><img class="diagram" src="/diagrams/graphe-orchestrateur.svg" alt="Graphe de l'orchestrateur : charger le contexte, garde-fous d'entrée, routeur, puis réponse directe, agent à outils ou action, vérification, confirmation, composition" /></a>
+```mermaid
+flowchart TB
+  debut(["début"]) --> ctx["<b>Charger le contexte</b><br/>STM, fiche, lignes rouges, prompt"]
+  ctx --> gf["<b>Garde-fous d'entrée</b><br/>lignes rouges, données personnelles"]:::secu
+  gf --> rt["<b>Routeur</b><br/>règles, puis petit modèle si ambigu"]:::mixte
+  rt -->|"documentaire, donnée, capteur"| direct["<b>Réponse directe</b><br/>un outil, rédaction si utile"]:::mixte
+  rt -->|"plusieurs outils"| agent["<b>Agent à outils</b><br/>ReAct"]:::modele
+  agent -->|"4 pas au plus"| agent
+  rt -->|"action"| prep["<b>Préparer l'action</b><br/>outil, paramètres, résumé"]:::mixte
+  prep --> conf["<b>Confirmation</b><br/>interrupt : la personne décide"]:::secu
+  conf -->|"confirmée"| exec["<b>Exécuter l'action</b><br/>API de la solution, idempotence"]:::secu
+  direct --> verif["<b>Vérification</b><br/>sources, nombres, dates ; sinon repli"]:::secu
+  agent --> verif
+  exec --> verif
+  verif --> comp["<b>Composer</b><br/>réponse, sources, suites, trace"]
+  conf -.->|"refusée ou expirée"| comp
+  gf -.->|"ligne rouge : refus motivé"| comp
+  rt -.->|"hors périmètre : orienter"| comp
+  comp --> fin(["fin"])
+
+  classDef secu stroke:#B3261E,stroke-width:2px
+  classDef modele fill:#F8E7A0,color:#15140F
+  classDef mixte fill:#FBF1C6,color:#15140F
+```
 
 | Nœud | Ce qu'il fait | Modèle de langue ? |
 |---|---|---|
@@ -102,6 +218,37 @@ Capteurs simulés (puis kits SCoPE réels) → courtier **MQTT Mosquitto** → s
 ## Le trajet d'une demande
 
 Exemple : dans PLUS, une personne demande au micro, en éwé, quoi faire à Bè samedi et s'il pleuvra.
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor P as Personne
+  participant S as PLUS
+  participant A as API Communalis
+  participant G as Orchestrateur
+  participant O as Outils et données
+  participant M as Modèles locaux
+  P->>S: question au micro, en éwé
+  S->>A: audio, clé de PLUS, jeton délégué
+  Note over A: authentification, quotas,<br/>audit sans contenu
+  A->>M: transcrire, puis traduire en français
+  M-->>A: question en français
+  A->>G: message dans la conversation (thread_id)
+  G->>O: charger le contexte (STM, fiche, lignes rouges)
+  Note over G: garde-fous, routeur à règles
+  G->>O: composer_parcours(Bè, samedi), meteo(Lomé, samedi)
+  O-->>G: résultats et sources
+  G->>M: rédiger à partir des seuls résultats
+  M-->>G: réponse, en flux
+  Note over G: vérification : heures,<br/>lieux, prévision
+  G->>O: enregistrer l'état (STM, 7 jours)
+  G-->>A: réponse vérifiée
+  A->>M: traduire en éwé, synthèse vocale
+  A-->>S: flux SSE : réponse, sources, audio
+  S-->>P: réponse en éwé et en français
+```
+
+Les mêmes étapes, avec la couche concernée et la durée visée :
 
 | # | Couche | Ce qui se passe | Durée visée sur CPU |
 |---|---|---|---|

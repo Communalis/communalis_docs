@@ -25,11 +25,17 @@ La v0.1 utilise déjà une clé par solution (`COMMUNALIS_API_KEYS`) ; la v1 la 
 
 Communalis ne gère pas les comptes des habitants des solutions : chaque solution a déjà les siens. La solution **atteste** donc qui parle, par un jeton court qu'elle signe avec sa propre clé privée.
 
-```
-Personne ──(se connecte comme d'habitude)──► Solution
-Solution ──(clé d'API + jeton délégué signé)──► Communalis
-Communalis ──(vérifie la signature avec la clé publique déclarée dans la fiche)──► contexte d'appel
-Communalis ──(action confirmée : renvoie le même jeton)──► API de la solution, qui le vérifie elle-même
+```mermaid
+sequenceDiagram
+  actor P as Personne
+  participant S as Solution (ex. PLUS)
+  participant C as Communalis
+  P->>S: se connecte comme d'habitude
+  S->>C: clé d'API de la solution + jeton délégué signé (15 min)
+  Note over C: vérifie la signature avec la clé publique<br/>déclarée dans la fiche de branchement
+  C->>C: contexte d'appel : solution, pseudonyme, rôle, périmètre
+  C->>S: action confirmée : renvoie le même jeton
+  Note over S: vérifie son propre jeton,<br/>applique ses règles métier
 ```
 
 Contenu du jeton (JWT signé en EdDSA, durée 15 minutes) :

@@ -82,6 +82,33 @@ class EtatCommunalis(TypedDict):
 
 ### Le graphe
 
+```mermaid
+flowchart TB
+  debut(["début"]) --> ctx["<b>Charger le contexte</b><br/>STM, fiche, lignes rouges, prompt"]
+  ctx --> gf["<b>Garde-fous d'entrée</b><br/>lignes rouges, données personnelles"]:::secu
+  gf --> rt["<b>Routeur</b><br/>règles, puis petit modèle si ambigu"]:::mixte
+  rt -->|"documentaire, donnée, capteur"| direct["<b>Réponse directe</b><br/>un outil, rédaction si utile"]:::mixte
+  rt -->|"plusieurs outils"| agent["<b>Agent à outils</b><br/>ReAct"]:::modele
+  agent -->|"4 pas au plus"| agent
+  rt -->|"action"| prep["<b>Préparer l'action</b><br/>outil, paramètres, résumé"]:::mixte
+  prep --> conf["<b>Confirmation</b><br/>interrupt : la personne décide"]:::secu
+  conf -->|"confirmée"| exec["<b>Exécuter l'action</b><br/>API de la solution, idempotence"]:::secu
+  direct --> verif["<b>Vérification</b><br/>sources, nombres, dates ; sinon repli"]:::secu
+  agent --> verif
+  exec --> verif
+  verif --> comp["<b>Composer</b><br/>réponse, sources, suites, trace"]
+  conf -.->|"refusée ou expirée"| comp
+  gf -.->|"ligne rouge : refus motivé"| comp
+  rt -.->|"hors périmètre : orienter"| comp
+  comp --> fin(["fin"])
+
+  classDef secu stroke:#B3261E,stroke-width:2px
+  classDef modele fill:#F8E7A0,color:#15140F
+  classDef mixte fill:#FBF1C6,color:#15140F
+```
+
+En code :
+
 ```python
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import interrupt

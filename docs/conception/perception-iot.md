@@ -2,10 +2,17 @@
 
 Communalis perçoit le terrain par des capteurs. Pendant la construction de la v1, les relevés viennent d'un **simulateur** ; ensuite, des **kits connectés de SCoPE**. Les deux empruntent exactement le même chemin, si bien que passer de la simulation au terrain ne change pas le moteur.
 
-```
-simulateur Python ─┐
-                   ├─► Mosquitto (MQTT) ─► service d'ingestion ─► iot.releve ─► agrégats ─► outils etat_capteurs
-kits SCoPE ─► LoRa ─► passerelle WoeLab ─┘                                                     alertes_capteurs
+```mermaid
+flowchart TB
+  sim["<b>Simulateur Python</b><br/>kits simulés, scénarios"] --> mqtt["<b>Mosquitto</b><br/>MQTT, QoS 1, ACL"]
+  kits["<b>Kits SCoPE</b><br/>LoRa"]:::ext -.-> gw["<b>Passerelle</b><br/>WoeLab"]:::ext
+  gw -.-> mqtt
+  mqtt --> ing["<b>Ingestion</b><br/>validation, déduplication"]
+  ing --> rel[("<b>iot.releve</b>")]
+  rel --> agg["<b>Agrégats horaires</b><br/>anomalies"]
+  agg --> outils["<b>etat_capteurs</b><br/><b>alertes_capteurs</b>"]
+  outils --> moteur["<b>Orchestrateur</b><br/>résumé horodaté"]
+  classDef ext stroke-dasharray:5 4
 ```
 
 ## Ce que fait chaque brique

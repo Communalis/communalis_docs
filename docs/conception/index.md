@@ -6,9 +6,135 @@ Communalis v0.1 fonctionne : un moteur commun répond avec ses sources, refuse q
 
 ## Le flux en une image
 
-<a href="/diagrams/flux-communalis.svg" target="_blank" rel="noopener"><img class="diagram" src="/diagrams/flux-communalis.svg" alt="Flux d'une demande dans Communalis v1, de la porte d'entrée à la réponse, à travers huit couches : portes d'entrée, accès et sécurité, entrée multimodale, orchestrateur, outils, modèles, données et perception" /></a>
+```mermaid
+flowchart TB
+  P["<b>C1 · Portes d'entrée</b><br/>solutions, Communalis central, micro"]
+  A["<b>C2 · Accès et sécurité</b><br/>Caddy, FastAPI, authentification,<br/>quotas, audit sans contenu"]:::secu
+  E["<b>C3 · Entrée multimodale</b><br/>voix → texte, éwé → français"]
+  O["<b>C4 · Orchestrateur LangGraph</b><br/>contexte, garde-fous, routeur,<br/>agent, vérification"]:::coeur
+  T["<b>C5 · Outils</b><br/>déclarés par fiche"]
+  R["<b>Sortie</b><br/>traduction, synthèse vocale,<br/>flux SSE"]
+  C["<b>C8 · Perception</b><br/>capteurs → MQTT → ingestion"]
+  M["<b>C6 · Modèles locaux</b><br/>Ollama, embeddings, speech"]:::modele
+  D["<b>C7 · Données et mémoire</b><br/>PostgreSQL + pgvector, RLS"]
+  X["<b>Hors de Communalis</b><br/>API des solutions, Open-Meteo"]:::ext
 
-Une demande descend les couches de gauche, la réponse remonte à droite. Chaque couche est détaillée dans [Architecture en couches](./architecture). *Cliquer sur l'image pour l'ouvrir en grand.*
+  P -->|"clé de la solution<br/>+ jeton de la personne"| A
+  A -->|"contexte d'appel"| E
+  E -->|"question en français"| O
+  O -->|"appel d'outil"| T
+  O -->|"réponse vérifiée"| R
+  O -->|"inférence"| M
+  T --> M
+  T -->|"requêtes préparées"| D
+  T -.->|"actions, météo"| X
+  C -->|"relevés"| D
+  R -.->|"affichage"| P
+
+  classDef secu stroke:#B3261E,stroke-width:2px
+  classDef coeur fill:#F8E7A0,color:#15140F,stroke-width:2px
+  classDef modele fill:#FBF1C6,color:#15140F
+  classDef ext stroke-dasharray:5 4
+```
+
+Une demande entre par une porte, passe l'accès et la sécurité, est transcrite et traduite si besoin, puis l'orchestrateur décide quels outils appeler. Les outils lisent les données sous RLS et appellent les modèles locaux. La réponse vérifiée repart par la sortie : traduction, synthèse vocale, flux vers l'écran.
+
+### Le flux détaillé
+
+```mermaid
+flowchart TB
+  subgraph C1["C1 · Portes d'entrée"]
+    direction TB
+    sol["<b>Solutions</b><br/>PLUS, SysWoe, SCoPE, Kiosk"]
+    central["<b>Communalis central</b><br/>web, comptes propres"]
+    micro["<b>Micro</b><br/>français ou éwé"]
+  end
+
+  subgraph C2["C2 · Accès et sécurité"]
+    direction LR
+    caddy["<b>Caddy</b><br/>TLS"] --> fastapi["<b>FastAPI</b><br/>validation"]
+    fastapi --> authn["<b>Authentification</b><br/>clé, jeton délégué"]:::secu
+    authn --> quotas["<b>Quotas</b><br/>budgets"]:::secu
+    quotas --> audit["<b>Audit</b><br/>sans contenu"]:::secu
+  end
+
+  subgraph C3["C3 · Entrée multimodale"]
+    direction LR
+    asr["<b>ASR</b><br/>voix → texte"] --> langue["<b>Langue</b><br/>français, éwé"]
+    langue --> trin["<b>Traduction</b><br/>éwé → français"]
+  end
+
+  subgraph C4["C4 · Orchestrateur LangGraph"]
+    direction TB
+    ctx["<b>Charger le contexte</b><br/>STM, fiche, prompt"] --> gf["<b>Garde-fous</b><br/>lignes rouges"]:::secu
+    gf --> rt["<b>Routeur</b><br/>règles, petit modèle"]:::mixte
+    rt --> direct["<b>Réponse directe</b>"]:::mixte
+    rt --> agent["<b>Agent à outils</b><br/>4 pas au plus"]:::modele
+    rt --> action["<b>Action</b><br/>après confirmation"]:::secu
+    direct --> verif["<b>Vérification</b><br/>sources, nombres, dates"]:::secu
+    agent --> verif
+    action --> verif
+    verif --> comp["<b>Composer</b>"]
+  end
+
+  subgraph C5["C5 · Outils, déclarés par fiche"]
+    direction TB
+    t1["<b>Connaissance et données</b><br/>repondre, chercher, orienter,<br/>rapprocher, composer"]
+    t2["<b>Monde réel et langues</b><br/>etat_capteurs, traduire,<br/>transcrire, dire"]
+    t3["<b>Actions et externe</b><br/>reserver_outil, meteo"]:::secu
+    t3 -.-> ext["<b>API des solutions · Open-Meteo</b><br/>jeton délégué · réseau, cache"]:::ext
+  end
+
+  subgraph C6["C6 · Modèles locaux"]
+    direction TB
+    ollama["<b>Ollama</b><br/>modèle principal,<br/>petit modèle de routage"]:::modele
+    emb["<b>Embeddings</b><br/>reranker en option"]
+    speech["<b>Service speech</b><br/>ASR, traduction, synthèse"]
+  end
+
+  subgraph C7["C7 · Données et mémoire · PostgreSQL + pgvector, sous RLS"]
+    direction TB
+    knowledge["<b>knowledge</b> · LTM<br/>documents, vecteurs"] ~~~ memory["<b>memory</b> · STM<br/>conversations, 7 jours"]
+    metier["<b>metier</b> · LTM<br/>référentiel, modélisation"] ~~~ authdb["<b>auth</b><br/>clés, comptes"]
+    iot["<b>iot</b><br/>relevés, agrégats"] ~~~ auditdb["<b>audit</b><br/>sans contenu"]
+  end
+
+  subgraph C8["C8 · Perception"]
+    direction LR
+    sim["<b>Simulateur</b><br/>Python"] --> mqtt["<b>Mosquitto</b><br/>MQTT, ACL"]
+    kits["<b>Kits SCoPE</b><br/>LoRa"]:::ext -.-> mqtt
+    mqtt --> ingestion["<b>Ingestion</b><br/>validation, anomalies"]
+  end
+
+  subgraph S["Sortie · la réponse remonte vers la porte d'entrée"]
+    direction LR
+    trout["<b>Traduction</b><br/>français → éwé"] --> tts["<b>Synthèse vocale</b>"]
+    tts --> sse["<b>Flux SSE</b><br/>étapes, jetons, sources"]
+    sse --> aff["<b>Affichage</b><br/>« traduit automatiquement »"]
+  end
+
+  C1 -->|"clé de la solution + jeton de la personne"| C2
+  C2 -->|"contexte d'appel"| C3
+  C3 -->|"question en français"| C4
+  C4 -->|"appel d'outil validé"| C5
+  C5 -->|"embeddings, voix"| C6
+  C4 -.->|"inférence"| C6
+  C6 ~~~ C7
+  C5 -->|"requêtes préparées"| C7
+  C7 ~~~ C8
+  C8 -->|"relevés validés"| C7
+  C8 ~~~ S
+  C4 -->|"réponse vérifiée"| S
+
+  classDef secu stroke:#B3261E,stroke-width:2px
+  classDef modele fill:#F8E7A0,color:#15140F
+  classDef mixte fill:#FBF1C6,color:#15140F
+  classDef ext stroke-dasharray:5 4
+  style C4 fill:#F8E7A0,stroke:#CFC3A4
+  style S fill:#FFFCF3,stroke:#15140F
+```
+
+Chaque couche est détaillée dans [Architecture en couches](./architecture). Le bouton **Agrandir** ouvre le diagramme à taille réelle. Une [version imprimable (SVG)](/diagrams/flux-communalis.svg) reprend le même flux.
 
 ## Les choix en bref
 

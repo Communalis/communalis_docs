@@ -4,11 +4,15 @@ Communalis v1 accepte des **questions parlées** et peut **répondre en éwé**,
 
 ## Le chemin
 
-```
-voix ─► ASR ─► texte ─► détection de langue ─► (éwé → français) ─► moteur ─► réponse en français
-                                                                              │
-             écran : réponse traduite + version française + sources ◄─ (français → éwé) ◄─┘
-             haut-parleur : synthèse vocale ◄──────────────────────────────────┘
+```mermaid
+flowchart TB
+  voix["<b>Voix</b>"] --> asr["<b>ASR</b>"] --> langue["<b>Détection<br/>de langue</b>"]
+  langue -->|"éwé"| trin["<b>Traduction</b><br/>éwé → français"] --> moteur["<b>Moteur</b><br/>en français"]
+  langue -->|"français"| moteur
+  moteur --> rep["<b>Réponse</b><br/>en français, sourcée"]
+  rep --> trout["<b>Traduction</b><br/>français → éwé"]
+  trout --> ecran["<b>Écran</b><br/>traduction, version française,<br/>sources d'origine"]
+  trout --> tts["<b>Synthèse vocale</b>"] --> hp["<b>Haut-parleur</b>"]
 ```
 
 ## Les briques et leurs candidats

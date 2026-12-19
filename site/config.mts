@@ -52,6 +52,16 @@ export default defineConfig({
   markdown: {
     lineNumbers: false,
     config(md) {
+      // Les blocs ```mermaid deviennent des diagrammes, dessinés dans le navigateur (site/theme/Mermaid.vue).
+      const fence = md.renderer.rules.fence!
+      md.renderer.rules.fence = (tokens, idx, options, env, self) => {
+        const token = tokens[idx]
+        if (token.info.trim().split(/\s+/)[0] === 'mermaid') {
+          return `<Mermaid id="${idx}" code="${encodeURIComponent(token.content)}" />`
+        }
+        return fence(tokens, idx, options, env, self)
+      }
+
       // Les liens relatifs qui sortent de docs/ (code, README racine…) pointent vers le dépôt GitHub.
       const base = md.renderer.rules.link_open
       md.renderer.rules.link_open = (tokens, idx, options, env, self) => {

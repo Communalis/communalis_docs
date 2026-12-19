@@ -27,6 +27,29 @@ Ces actions n'existent pas comme outils, et le moteur refuse de les préparer :
 
 ## Le déroulé d'une action
 
+```mermaid
+sequenceDiagram
+  autonumber
+  actor P as Personne
+  participant K as Kiosk Kollectif
+  participant G as Communalis
+  participant D as STM (PostgreSQL)
+  P->>K: « Réserve-moi une perceuse samedi »
+  K->>G: message, clé de Kiosk, jeton délégué
+  G->>K: disponibilites_outils (lecture)
+  K-->>G: perceuse P-12 libre au kiosque de Djidjolé
+  G->>D: action proposée, échéance 15 min
+  G-->>K: « Je réserve la perceuse P-12, samedi. Vous confirmez ? »
+  K-->>P: bouton Confirmer / Annuler
+  P->>K: Confirmer
+  K->>G: confirmation de l'action
+  G->>D: reprise du graphe au même point
+  G->>K: reserver_outil, jeton délégué, clé d'idempotence
+  K-->>G: réservation créée, à l'état « demandée »
+  G-->>K: réponse citant la confirmation de Kiosk
+  Note over G: audit : outil, statut, durée,<br/>sans contenu
+```
+
 | # | Étape | Garantie |
 |---|---|---|
 | 1 | L'agent lit d'abord (disponibilités, état) | On ne propose que ce qui est possible |

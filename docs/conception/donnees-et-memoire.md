@@ -58,6 +58,75 @@ communalis (base PostgreSQL)
 └── audit      événements sans contenu
 ```
 
+Les tables principales et leurs liens :
+
+```mermaid
+erDiagram
+  SOLUTION ||--o{ DOCUMENT : "déclare"
+  DOCUMENT ||--|{ EXTRAIT : "découpé en"
+  SOLUTION ||--o{ LIEU : "gère"
+  ZONE ||--o{ LIEU : "contient"
+  LIEU ||--o{ CAPTEUR : "accueille"
+  CAPTEUR ||--o{ RELEVE : "mesure"
+  SOLUTION ||--o{ CONVERSATION : "ouvre"
+  CONVERSATION ||--o{ ACTION_EN_ATTENTE : "propose"
+  SOLUTION {
+    text id PK
+    text nom
+  }
+  DOCUMENT {
+    text id PK
+    text solution_id FK
+    text licence
+    text consentement
+    text sensibilite
+    text partage
+    timestamptz retire_le
+  }
+  EXTRAIT {
+    text id PK
+    text document_id FK
+    text type
+    jsonb meta
+    tsvector tsv
+    vector embedding
+  }
+  ZONE {
+    text id PK
+    text nom
+  }
+  LIEU {
+    text id PK
+    text solution_id FK
+    text zone_id FK
+    float latitude
+    float longitude
+  }
+  CAPTEUR {
+    text id PK
+    text lieu_id FK
+    boolean simule
+  }
+  RELEVE {
+    text capteur_id FK
+    timestamptz mesure_le
+    float valeur
+  }
+  CONVERSATION {
+    uuid thread_id PK
+    text solution_id FK
+    text sujet "pseudonyme"
+    timestamptz expire_le
+  }
+  ACTION_EN_ATTENTE {
+    uuid id PK
+    uuid thread_id FK
+    text outil
+    uuid idempotence
+    text statut
+  }
+```
+
 ### `knowledge` : les connaissances
 
 ```sql
