@@ -1,5 +1,7 @@
 # 03 — Cas d'usage de Communalis
 
+> Ce document classe les premiers cas, solution par solution (3 décembre). Les cas communs du moteur et la méthode pour en trouver de nouveaux sont dans le [doc 15](15-cas-usage-du-moteur.md).
+
 Méthode : on part des **besoins documentés** de chaque solution et de ce que nous possédons (doc 02), pas de ce que l'IA sait faire. Chaque cas est noté, puis classé.
 
 ## 1. Grille de notation
@@ -38,6 +40,8 @@ Priorités : **P0** prototype du bootcamp · **P1** juste après (pilote WoeLab)
 | **P4** | **Médiation d'exposition** : expliquer une œuvre en langage simple, éducation informelle | 4 | 2 | 3 | 2 | 7 | P2 |
 | **P5** | **Aide à la modération collégiale** : signaler à des pairs un contenu à examiner (jamais décider) | 3 | 1 | 2 | 4 | 2 | P2 — voir note |
 
+> **Mise en œuvre (v0.1.0, 12 décembre 2026).** P1, **P2** (parcours d'une journée par quartier, à partir des horaires et dates des fiches) et **P3** (brouillon de fiche depuis un texte libre, valeurs vérifiées contre le texte) sont en place avec des fiches fictives : ADR 0009, `POST /v1/route` et `POST /v1/draft`. P2 se limite aux horaires et à un trajet forfaitaire ; ce n'est pas encore du géo-RAG avec distances.
+
 > **Note P5.** PLUS refuse « les algorithmes automatisés opaques » et fonde sa modération sur les pairs. Une IA qui modère serait contraire à son éthique. Seule une aide **transparente** (« ce contenu contient tel mot, pour examen ») laissée à la décision humaine est envisageable, et **uniquement si la communauté PLUS la demande**. Par défaut : **ne pas faire**.
 
 ### SCoPE
@@ -58,6 +62,8 @@ Priorités : **P0** prototype du bootcamp · **P1** juste après (pilote WoeLab)
 | **Y2** | **Mise en relation offres ↔ demandes** de biens et compétences dans le quartier | 5 | 2 | 3 | 2 | 8 | P1 |
 | **Y3** | **Alerte d'anomalies sur transactions agrégées**, au bénéfice des gestionnaires | 3 | 1 | 2 | 4 | 2 | P2 — voir note |
 | **Y4** | **Tableau de bord de l'économie locale** (volumes, vitalité des quartiers) | 4 | 1 | 3 | 2 | 6 | P2 |
+
+> **Mise en œuvre (v0.1.0, 12 décembre 2026).** Y1 et **Y2** sont en place. Y2 recherche dans les annonces publiées (offres et demandes, filtre par quartier), sans note des membres ni coordonnées, sur 18 annonces fictives : ADR 0009, `POST /v1/match`.
 
 > **Note Y3.** Le WOE est une monnaie : une erreur touche de l'argent réel. Ni décision automatique, ni blocage de compte, ni attribution de crédit par IA. Alertes à destination d'humains, sur données agrégées, avec gouvernance validée.
 

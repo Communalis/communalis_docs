@@ -18,8 +18,8 @@ hero:
       text: Les 4 solutions
       link: /solutions/
     - theme: alt
-      text: Faisabilité
-      link: /faisabilite/
+      text: Conception technique
+      link: /conception/
     - theme: alt
       text: Maquette
       link: /ressources/maquette
@@ -37,17 +37,17 @@ features:
     details: Données, outils, méthode pas à pas, charge, critères d'acceptation et verdict pour chaque cas.
     link: /faisabilite/
     linkText: Voir l'étude
-  - title: Architecture
-    details: Un seul noyau RAG, local et traçable, branché aux solutions par widget, API REST ou MCP.
-    link: /05-architecture
-    linkText: Conception
+  - title: Conception technique v1
+    details: "Du prototype au moteur agentique : mémoire, outils, orchestrateur, capteurs, voix, actions confirmées, sécurité, déploiement."
+    link: /conception/
+    linkText: Voir la conception
   - title: Données et gouvernance
     details: Manifeste de provenance, consentement, droit de retrait, journal sans contenu, lignes rouges par solution.
     link: /06-donnees-et-connaissances
     linkText: Règles des données
   - title: Design et intégration
     details: Une icône dans chaque solution, une interface web indépendante, une même identité visuelle.
-    link: /14-design-ux-et-integration
+    link: /14-interface-et-design
     linkText: Design
 ---
 

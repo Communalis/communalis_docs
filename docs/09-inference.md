@@ -14,7 +14,16 @@ question ──► normalisation ──► filtre de périmètre ──► reche
 - Normalisation : minuscules, suppression des accents, retrait des mots vides, pluriel rudimentaire.
 - Classement BM25 ; **score exposé = couverture pondérée des termes de la question** (part, pondérée par l'IDF, des mots de la question présents dans le chunk). Ce score est dans [0, 1], lisible, et sert de seuil de refus.
 - Atouts : zéro dépendance, instantané, bon sur les **noms propres et termes locaux** (EcoBeep, WOE, Pop Up, SysWoe) que les embeddings génériques connaissent mal.
-- Limite : ne comprend pas les reformulations (« poubelle » vs « kit »).
+- Limite : ne comprend pas les reformulations (« poubelle » vs « kit »). C'est le rôle des situations concrètes.
+
+### Situations concrètes (ADR 0011)
+Une question large (« j'ai des bouteilles en plastique chez moi, comment faire ? ») est comparée aux formulations des documents `cas-concrets.md`.
+
+- **Ressemblance par mots**, entre 0 et 1 : part de la question présente dans la formulation, et l'inverse. Les mots de conversation pèsent un quart ; un nom d'outil compte comme « outil » ; une question qui demande un prix ressemble moins à une formulation qui n'en parle pas.
+- **Proximité de sens**, en option (`COMMUNALIS_CASE_MODEL`) : elle compte pour moitié. Sans aucun mot commun, il faut environ 0,8 de proximité pour reconnaître une situation.
+- **Faute de frappe** : un mot inconnu de six lettres ou plus est corrigé vers le mot public du corpus qui n'en diffère que d'une lettre. Les lignes rouges sont lues avant et après la correction.
+- **À partir de 0,5**, la réponse rédigée est donnée en entier, avec sa source.
+- **Après un refus**, les situations les plus proches sont proposées comme questions suivantes.
 
 ### Dense (embeddings) — optionnel
 - Modèle multilingue ; préfixes `query:` / `passage:` selon le modèle ; similarité cosinus.

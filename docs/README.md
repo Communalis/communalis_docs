@@ -19,7 +19,9 @@
 | 11 | [Évaluation et gouvernance](11-evaluation-et-gouvernance.md) | Comment savoir que ça marche et que c'est légitime ? |
 | 12 | [Plan du bootcamp](12-plan-bootcamp.md) | Que faire, quand, et qui ? |
 | 13 | [Questions ouvertes](13-questions-ouvertes.md) | Ce qu'il faut encore demander aux organisateurs. |
-| 14 | [Design, UX et intégration](14-design-ux-et-integration.md) | Quelle interface, quelle marque, quelles formes d'intégration, et quelle version avancée (agent, geo-RAG) ? |
+| 14 | [Interface et design](14-interface-et-design.md) | À quoi ressemble Communalis dans les écrans des solutions ? |
+| 15 | [Cas d'usage du moteur](15-cas-usage-du-moteur.md) | Que sait faire le moteur, et comment une équipe trouve-t-elle ses propres cas ? |
+| — | [Conception technique v1](conception/index.md) | Comment passer du prototype au moteur agentique, couche par couche ? |
 
 Les décisions structurantes sont consignées dans [`adr/`](adr/). La maquette interactive est dans [`public/maquette/index.html`](public/maquette/index.html) ; le logo et les jetons de design sont dans [`brand/`](brand/index.md). Ce dossier est aussi la source du site de documentation (VitePress).
 

@@ -60,10 +60,22 @@ Tout passe par des variables d'environnement (`.env.example`) :
 | Variable | Rôle | Défaut |
 |---|---|---|
 | `COMMUNALIS_RETRIEVER` | `lexical` ou `dense` | `lexical` |
+| `COMMUNALIS_CASE_MODEL` | Modèle de sens pour les questions larges (ADR 0011), par exemple `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | vide (mots seuls) |
 | `COMMUNALIS_GENERATOR` | `extractive` ou `ollama` | `extractive` |
-| `COMMUNALIS_LLM_MODEL` | Modèle servi par Ollama | `qwen2.5:3b` |
+| `COMMUNALIS_LLM_MODEL` | Modèle installé sur la machine et servi par Ollama (les modèles `:cloud` sont refusés) | `gemma4:e4b` |
 | `COMMUNALIS_MIN_SCORE` | Seuil de refus | `0.45` |
+| `COMMUNALIS_LLM_MIN_SCORE` | Avec un modèle local : couverture minimale des extraits qui lui sont soumis (questions libres) ; le modèle juge s'ils répondent | `0.15` |
+| `COMMUNALIS_SOLUTIONS` | Dossier des fiches de branchement | `data/solutions` |
 | `COMMUNALIS_API_KEYS` | `solution:clé` séparés par des virgules | vide (accès libre en dev) |
+
+**Installer le modèle de sens** (une seule fois, avec Internet ; 470 Mo, plus l'extra `[rag]`) :
+
+```bash
+pip install -e ".[rag]"
+python -c "from sentence_transformers import SentenceTransformer as S; S('sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2')"
+```
+
+Au démarrage, Communalis ne télécharge rien. Si le modèle n'est pas sur la machine, il compare les questions par mots et le signale dans la console.
 
 **Production sur le réseau du Lab** : définir des clés d'API **fortes et uniques par solution**, ne jamais laisser les valeurs `change-me`.
 
@@ -72,7 +84,7 @@ Tout passe par des variables d'environnement (`.env.example`) :
 - Écouter sur le réseau local seulement ; **ne pas exposer l'API sur Internet** sans reverse proxy, TLS et limitation de débit.
 - Clés d'API par solution, stockées hors du dépôt, rotation possible.
 - Disque de la machine **chiffré** si des données internes y résident.
-- Accès à `data/raw/` limité aux personnes désignées.
+- Accès à `data/solutions/*/sources/` limité aux personnes désignées.
 - Sauvegarde chiffrée si elle quitte la machine.
 - Journaux **sans contenu des questions** (empreinte uniquement).
 

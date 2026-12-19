@@ -36,9 +36,11 @@ export default defineConfig({
     'cas-usage/syswoe.md',
     'faisabilite/plus.md',
     'faisabilite/syswoe.md',
+    // Remplacé par 14-interface-et-design.md (19 décembre)
+    '14-design-ux-et-integration.md',
   ],
   // Fichiers servis tels quels depuis docs/public (présentations, maquette)
-  ignoreDeadLinks: [/^\/presentations\//, /^\/maquette\//],
+  ignoreDeadLinks: [/^\/presentations\//, /^\/maquette\//, /^\/diagrams\//],
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
@@ -77,12 +79,13 @@ export default defineConfig({
         activeMatch: '^/(\\d\\d-|cas-usage/|faisabilite/|adr/|brand/|lire)',
         items: [
           { text: 'Guide de lecture', link: '/lire' },
-          { text: "Dossier d'étude (01 à 14)", link: '/01-contexte-et-vision' },
+          { text: "Dossier d'étude (01 à 15)", link: '/01-contexte-et-vision' },
           { text: "Cas d'usage : méthode et vue transverse", link: '/cas-usage/' },
           { text: 'Faisabilité : synthèse et socle commun', link: '/faisabilite/' },
           { text: "Décisions d'architecture", link: '/adr/0001-rag-avant-entrainement' },
         ],
       },
+      { text: 'Conception technique', link: '/conception/', activeMatch: '^/conception/' },
       { text: 'SysWoe', link: '/solutions/syswoe/', activeMatch: '^/solutions/syswoe/' },
       { text: 'SCoPE', link: '/solutions/scope/', activeMatch: '^/solutions/scope/' },
       { text: 'Kiosk Kollectif', link: '/solutions/kiosk/', activeMatch: '^/solutions/kiosk/' },
@@ -121,6 +124,46 @@ export default defineConfig({
           ],
         },
       ],
+      '/conception/': [
+        {
+          text: 'Conception technique v1',
+          items: [
+            { text: "Vue d'ensemble et démarche", link: '/conception/' },
+            { text: 'Cadre et exigences', link: '/conception/cadre' },
+            { text: 'Architecture en couches', link: '/conception/architecture' },
+          ],
+        },
+        {
+          text: 'Les couches',
+          items: [
+            { text: 'Données et mémoire', link: '/conception/donnees-et-memoire' },
+            { text: 'Moteur IA', link: '/conception/moteur-ia' },
+            { text: 'Outils', link: '/conception/outils' },
+            { text: 'API et intégration', link: '/conception/api-integration' },
+            { text: 'Perception (IoT)', link: '/conception/perception-iot' },
+            { text: 'Voix et langues', link: '/conception/voix-et-langues' },
+            { text: 'Agent et actions', link: '/conception/agent-et-actions' },
+            { text: 'Sécurité et authentification', link: '/conception/securite-authentification' },
+          ],
+        },
+        {
+          text: 'Mettre en œuvre',
+          items: [
+            { text: 'Déploiement', link: '/conception/deploiement' },
+            { text: 'Décisions techniques', link: '/conception/decisions' },
+          ],
+        },
+        {
+          text: "Pour aller plus loin",
+          collapsed: true,
+          items: [
+            { text: '05 · Architecture (v0.1)', link: '/05-architecture' },
+            { text: '10 · Norme de branchement', link: '/10-integration' },
+            { text: '15 · Cas d\'usage du moteur', link: '/15-cas-usage-du-moteur' },
+            { text: "Décisions d'architecture (ADR)", link: '/adr/0010-moteur-commun-et-norme-de-branchement' },
+          ],
+        },
+      ],
       '/': [
         {
           text: 'Commencer',
@@ -153,11 +196,21 @@ export default defineConfig({
             { text: '07 · Modèles et entraînement', link: '/07-modeles-et-entrainement' },
             { text: '08 · Déploiement', link: '/08-deploiement' },
             { text: '09 · Inférence', link: '/09-inference' },
-            { text: '10 · Intégration', link: '/10-integration' },
+            { text: '10 · Norme de branchement', link: '/10-integration' },
             { text: '11 · Évaluation et gouvernance', link: '/11-evaluation-et-gouvernance' },
             { text: '12 · Plan du bootcamp', link: '/12-plan-bootcamp' },
             { text: '13 · Questions ouvertes', link: '/13-questions-ouvertes' },
-            { text: '14 · Design, UX et intégration', link: '/14-design-ux-et-integration' },
+            { text: '14 · Interface et design', link: '/14-interface-et-design' },
+            { text: "15 · Cas d'usage du moteur", link: '/15-cas-usage-du-moteur' },
+          ],
+        },
+        {
+          text: 'Conception technique v1',
+          collapsed: true,
+          items: [
+            { text: "Vue d'ensemble et démarche", link: '/conception/' },
+            { text: 'Architecture en couches', link: '/conception/architecture' },
+            { text: 'Décisions techniques', link: '/conception/decisions' },
           ],
         },
         {
@@ -180,7 +233,11 @@ export default defineConfig({
             { text: "0004 · Contrat d'API commun", link: '/adr/0004-contrat-api-commun' },
             { text: '0005 · Pas de profilage', link: '/adr/0005-pas-de-profilage' },
             { text: '0006 · Licence', link: '/adr/0006-licence' },
-            { text: '0007 · Widget, API et MCP', link: '/adr/0007-integration-widget-api-mcp' },
+            { text: '0007 · Composant web', link: '/adr/0007-integration-widget-api-mcp' },
+            { text: '0008 · Questions de relance', link: '/adr/0008-questions-de-relance' },
+            { text: '0009 · Données structurées', link: '/adr/0009-donnees-structurees-et-cas-p2-y2-p3' },
+            { text: '0010 · Moteur commun et branchement', link: '/adr/0010-moteur-commun-et-norme-de-branchement' },
+            { text: '0011 · Situations concrètes', link: '/adr/0011-situations-concretes' },
           ],
         },
         {

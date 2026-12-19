@@ -54,7 +54,7 @@
 ## 3. Les couches
 
 ### 3.1 Passerelle API (`src/communalis/api`)
-- Une seule entrée : `POST /v1/ask`, plus `GET /v1/solutions` et `GET /health`.
+- Une adresse par geste : `/v1/ask`, `/v1/search`, `/v1/orient`, `/v1/match`, `/v1/route`, `/v1/draft` ; plus `/v1/solutions`, `/v1/capabilities` et `/health` (doc 10).
 - **Authentification par clé d'API par solution** ; la clé détermine la solution appelante, donc son périmètre. Une solution ne peut pas se faire passer pour une autre (HTTP 403).
 - **Audit sans contenu** : on journalise l'empreinte de la question, la solution, le nombre de sources. Jamais le texte (ADR 0005).
 - Évolutions : limitation de débit, mise en file d'attente, version `v2`.
@@ -65,7 +65,8 @@ Décide **quoi interroger** selon le périmètre et la question.
 | Entrée | Décision |
 |---|---|
 | `scope = solution` | Corpus de la solution + socle HubCity |
-| `scope = ecosystem` | Tous les corpus (requêtes transversales T2) |
+| `scope = ecosystem` | Corpus des solutions qui partagent (`sharing: ecosystem`), lignes rouges de toutes |
+| Question qui concerne une autre solution | Refus honnête et renvoi (`elsewhere`), sans élargir tout seul |
 | `zone` | Filtre territorial (géo-RAG simple, T3) |
 | Document « sensible » | Jamais renvoyé |
 | Question de type « état en temps réel » (futur) | Route vers les outils / capteurs, pas le corpus |
@@ -81,7 +82,7 @@ Décide **quoi interroger** selon le périmètre et la question.
 - Dans les deux cas : un **seuil de pertinence** produit un refus explicite si rien de suffisamment proche n'est trouvé.
 
 ### 3.5 Socle de connaissances gouverné
-Voir doc 06. Zones : `raw/` (intouchable) → `interim/` → `processed/` (chunks JSONL) → `index/` (reconstructible). Manifeste et consentements sont la source de vérité.
+Voir doc 06. Un dossier par solution : `sources/` (originaux, non versionnés) → `documents/` et `collections/` (relus, déclarés) → `processed/` (chunks JSONL) → `index/` (reconstructible). Manifeste et consentements sont la source de vérité.
 
 ## 4. Flux d'une requête
 
@@ -114,9 +115,11 @@ Défini dans `src/communalis/schemas.py` et documenté automatiquement sur `/doc
 
 Règles de compatibilité : on **ajoute** des champs sans en retirer ; tout changement cassant passe en `/v2`.
 
-## 6. Registre des solutions (capability manifest)
+## 6. Les fiches de branchement
 
-`src/communalis/connectors/registry.py` déclare, pour chaque solution : ses **capacités**, les **données** qu'elle apporte et ses **lignes rouges**. Exemples : PLUS interdit `profilage_utilisateur` et `moderation_automatique_opaque` ; SysWoe interdit `decision_credit_automatique`. Ce registre est lu par l'orchestrateur et affiché par `/v1/solutions` : **la gouvernance est du code relu en revue**, pas un document oublié.
+Chaque solution a une fiche, `data/solutions/<id>/solution.yml` : ses gestes, son vocabulaire, ses données, ce qu'elle partage et ses lignes rouges. `src/communalis/connectors/registry.py` les lit au démarrage et refuse une fiche mal formée. Le moteur ne contient aucun cas particulier par solution : ajouter la cinquième ne demande pas de code (ADR 0010, doc 10).
+
+Exemples de lignes rouges : PLUS interdit `profilage_utilisateur` et `moderation_automatique_opaque` ; SysWoe interdit `decision_credit_automatique`. Elles s'appliquent avant la recherche. Une question élargie à tout HubCity est soumise aux lignes rouges de toutes les solutions. **La gouvernance est un fichier relu en revue**, pas un document oublié.
 
 ## 7. Qualités attendues et comment on les obtient
 
@@ -142,6 +145,7 @@ Règles de compatibilité : on **ajoute** des champs sans en retirer ; tout chan
 |---|---|---|
 | **v0.1 (bootcamp)** | RAG lexical + extractif, API v1, manifeste, évaluation | — |
 | **v0.2** | SLM local, retriever dense, filtre territorial | Machine cible mesurée |
-| **v0.3** | Outils de lecture sur données structurées, résumés de capteurs | Accès aux bases validé |
+| **v0.3** | Lecture en direct (disponibilités, capteurs), geste Synthétiser | Accès aux bases validé |
 | **v0.4** | Multilingue (éwé), voix | Corpus et validation par des locuteurs |
 | **v1.0** | Prévisions (SCoPE, Kiosk), tableau de bord territorial | Données réelles accumulées |
+| **Après** | Serveur MCP : les mêmes gestes, pour des agents | Conditions de l'ADR 0010 |

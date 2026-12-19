@@ -9,7 +9,7 @@ Ce site rassemble toute l'étude de **Communalis**, conduite pendant le Bootcamp
 | Comprendre le projet en dix minutes | [Contexte et vision](/01-contexte-et-vision), puis [Communalis dans les quatre solutions](/solutions/) |
 | Voir ce que Communalis fait dans une solution | Les onglets [SysWoe](/solutions/syswoe/), [SCoPE](/solutions/scope/), [Kiosk Kollectif](/solutions/kiosk/), [PLUS](/solutions/plus/) |
 | Savoir ce qui est faisable, quand et à quelles conditions | [Faisabilité : synthèse](/faisabilite/) et [Plan d'exécution](/faisabilite/execution) |
-| Construire ou intégrer | [Architecture](/05-architecture), [Intégration](/10-integration), [Design, UX et intégration](/14-design-ux-et-integration) |
+| Construire ou intégrer | [Conception technique v1](/conception/), [Norme de branchement](/10-integration), [Cas d'usage du moteur](/15-cas-usage-du-moteur), [Interface et design](/14-interface-et-design) |
 | Préparer ou fournir des données | [Données et connaissances](/06-donnees-et-connaissances), [Collecte et stockage des données](/preparation/collecte-donnees) |
 | Voir le résultat attendu | [Maquette interactive](/ressources/maquette) |
 
@@ -26,13 +26,14 @@ Ce site rassemble toute l'étude de **Communalis**, conduite pendant le Bootcamp
 | 07 | [Modèles et entraînement](/07-modeles-et-entrainement) | Quels modèles, entraînés (ou non) comment ? |
 | 08 | [Déploiement](/08-deploiement) | Comment l'installer sur la machine cible du WoeLab ? |
 | 09 | [Inférence](/09-inference) | Comment répondre vite, juste et avec sources ? |
-| 10 | [Intégration](/10-integration) | Comment le brancher dans chaque solution ? |
+| 10 | [La norme de branchement](/10-integration) | Comment une solution se branche-t-elle sur Communalis ? |
 | 11 | [Évaluation et gouvernance](/11-evaluation-et-gouvernance) | Comment savoir que ça marche et que c'est légitime ? |
 | 12 | [Plan du bootcamp](/12-plan-bootcamp) | Que faire, quand, et qui ? |
 | 13 | [Questions ouvertes](/13-questions-ouvertes) | Ce qu'il faut encore demander aux organisateurs |
-| 14 | [Design, UX et intégration](/14-design-ux-et-integration) | Quelle interface, quelle marque, quelles formes d'intégration, quelle version avancée ? |
+| 14 | [Interface et design](/14-interface-et-design) | À quoi ressemble Communalis dans les écrans des solutions ? |
+| 15 | [Cas d'usage du moteur](/15-cas-usage-du-moteur) | Que sait faire le moteur, et comment une équipe trouve-t-elle ses propres cas ? |
 
-Les études suivantes approfondissent chaque solution dans son onglet (vue d'ensemble, cas d'usage, étude technique, intégration), avec une méthode commune décrite dans [Cas d'usage : méthode](/cas-usage/) et [Faisabilité : synthèse](/faisabilite/). Les décisions structurantes sont consignées dans les [ADR](/adr/0001-rag-avant-entrainement).
+Les études suivantes approfondissent chaque solution dans son onglet (vue d'ensemble, cas d'usage, étude technique, intégration), avec une méthode commune décrite dans [Cas d'usage : méthode](/cas-usage/) et [Faisabilité : synthèse](/faisabilite/). Les décisions structurantes sont consignées dans les [ADR](/adr/0001-rag-avant-entrainement). La suite, du prototype v0.1 au moteur agentique v1, est décrite couche par couche dans la [Conception technique](/conception/).
 
 ## Statut des informations
 

@@ -305,3 +305,15 @@
   .VPHero .image-src { animation: none; }
   .VPFeature, .VPFeature:hover { transition: none; transform: none; }
 }
+
+/* Diagrammes de la conception technique (SVG cliquables) */
+.vp-doc img.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 20px 0 8px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--c-cream);
+}
+.vp-doc a:has(> img.diagram) { text-decoration: none; }

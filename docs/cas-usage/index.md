@@ -33,7 +33,7 @@ Cette page décrit la méthode commune et ce que Communalis est pour toutes les 
 | Visible dans chaque solution sous forme d'une petite icône, plus une interface web indépendante | Formule une réponse courte avec un modèle de génération | Donner un conseil financier ou de santé |
 | Hébergée localement, utilisable hors ligne | Cite ses sources, ou refuse s'il n'en a pas | Inventer une réponse sans source |
 
-**Version avancée (v2, après le bootcamp)** : un agent qui choisit des outils selon la demande (données des solutions, géodonnées, informations à jour, création de fichiers). Toute action d'écriture attend l'accord d'une personne. Voir [Design, UX et intégration](/14-design-ux-et-integration).
+**Version avancée (v2, après le bootcamp)** : un agent qui choisit des outils selon la demande (données des solutions, géodonnées, informations à jour, création de fichiers). Toute action d'écriture attend l'accord d'une personne. Voir [Design, UX et intégration](/14-interface-et-design).
 
 ## Un seul noyau, trois façons de le brancher
 

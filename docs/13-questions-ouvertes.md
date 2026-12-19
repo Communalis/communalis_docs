@@ -17,7 +17,9 @@ Ces points ne sont **pas** établis par les documents et conditionnent la suite.
 
 ## Gouvernance et droit
 - [ ] Qui est propriétaire de chaque corpus et peut consentir à son usage ?
-- [ ] Les corpus peuvent-ils être partagés entre solutions (cas transversaux) ?
+- [ ] Chaque équipe confirme-t-elle le partage de ses documents avec les autres solutions (`sharing: ecosystem` dans sa fiche) ?
+- [ ] Kiosk Kollectif et SCoPE valident-ils les lignes rouges proposées dans leur fiche ?
+- [ ] L'équipe Kiosk accepte-t-elle par écrit l'usage de ses cinq cas d'usage dans le corpus des équipes ?
 - [ ] Quelle licence pour le code et pour les données ?
 - [ ] Quel cadre légal (protection des données personnelles au Togo) s'applique-t-il, et qui le valide ?
 - [ ] PLUS souhaite-t-il une aide quelconque à la modération (P5) ? (par défaut : non)
@@ -31,7 +33,8 @@ Ces points ne sont **pas** établis par les documents et conditionnent la suite.
 - [ ] Les **liens** de certaines solutions (pitch decks, plateforme, charte graphique) sont-ils disponibles ?
 
 ## Produit
-- [ ] Une application Communalis autonome (maquette) est-elle souhaitée, ou seulement des intégrations ?
+- [x] Une application Communalis autonome est-elle souhaitée, ou seulement des intégrations ? → Les deux : Communalis central et des intégrations, sur un seul moteur (16 décembre).
+- [ ] Qui a créé le visage de pierre de la maquette Figma, et peut-on l'utiliser en public ?
 - [ ] Quelles langues pour l'interface au-delà du français ?
 - [ ] Voix (audio) souhaitée pour les utilisatrices peu lectrices ?
 
@@ -51,3 +54,13 @@ Ces points ne sont **pas** établis par les documents et conditionnent la suite.
 ## SCoPE (11 déc.)
 - [ ] Accès aux relevés réels des kits connectés (format, fréquence, passerelle) ou autorisation de simuler
 - [ ] Règles de points et conversion en WOE, écrites et datées
+
+## Conception technique v1 (19 déc.)
+- [ ] Les quatre équipes valident-elles le [registre des décisions v1](/conception/decisions) (PostgreSQL seul, STM de 7 jours, cascade de modèles, trois niveaux d'action) ?
+- [ ] Quelle machine pour la v1 : 16 Go de RAM disponibles ? Un GPU par un partenaire ?
+- [ ] Quel outil désigne « zurrik » dans la proposition de simulation des capteurs ?
+- [ ] HubCity accepte-t-il les licences non commerciales (CC BY-NC) de MMS-TTS et NLLB-200, ou faut-il les remplacer avant la mise en service ?
+- [ ] Sous quelle licence publier les modèles éwé de l'équipe (`tg_nlp_toolkit`), au vu de leurs données d'entraînement ?
+- [ ] Quelles solutions exposeront une API d'écriture avec jeton délégué et clé d'idempotence (actions confirmées) ? Kiosk en premier ?
+- [ ] Qui conduit la modélisation du schéma `metier` avec Jerry, et quand est-elle validée ?
+- [ ] Qui administre la machine, les comptes de Communalis central et les sauvegardes après le bootcamp ?

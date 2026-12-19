@@ -65,4 +65,4 @@ La combinaison « peu de données textuelles, quelques données structurées, un
 1. **RAG d'abord, entraînement ensuite** (doc 07 et ADR 0001).
 2. **Un noyau commun** et un **connecteur léger par solution** (doc 10).
 3. **SCoPE comme terrain de démonstration du volet « monde réel »**, car c'est la seule solution avec des capteurs.
-4. **Des lignes rouges techniques** (pas de profilage, pas de décision automatique financière) codées dans le registre des solutions (`src/communalis/connectors/registry.py`).
+4. **Des lignes rouges techniques** (pas de profilage, pas de décision automatique financière) déclarées dans la fiche de chaque solution (`data/solutions/<id>/solution.yml`) et appliquées par le moteur.

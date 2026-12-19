@@ -54,6 +54,11 @@
       "source": "/integrations/:solution",
       "destination": "/solutions/:solution/integration",
       "permanent": true
+    },
+    {
+      "source": "/14-design-ux-et-integration",
+      "destination": "/14-interface-et-design",
+      "permanent": true
     }
   ]
 }

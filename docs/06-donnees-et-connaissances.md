@@ -44,25 +44,75 @@ Une ligne par document source. Champs obligatoires (contrôlés par `communalis-
 {"doc_id":"plus-fiche-0007","title":"Fiche acteur — …","solution":"plus",
  "source":"Base PLUS, export du 2026-12-08","license":"CC-BY-SA (à confirmer)",
  "consent":"écrit — acteur informé","sensitivity":"public","zone":"Lomé","language":"fr",
- "path":"data/raw/plus/acteur_0007.md","sha256":"…"}
+ "path":"data/solutions/plus/collections/acteur-0007.md","sha256":"…"}
 ```
 
 Un document dont le manifeste est incomplet, dont le hash ne correspond plus ou qui est « sensible » sans consentement **n'est pas indexé** : l'ingestion s'arrête et liste les erreurs.
 
 ## 5. Organisation du stockage
 
+Un dossier par solution, un seul index pour toutes (ADR 0010). Chaque équipe travaille dans son dossier sans gêner les autres.
+
 ```
 data/
-├── raw/        brut, non versionné, jamais modifié
-├── interim/    extractions intermédiaires (OCR, transcriptions)
-├── processed/  chunks.jsonl — prêt pour la recherche, reconstructible
-├── index/      index vectoriel (optionnel) — reconstructible
-├── sample/     corpus de démonstration versionné (résumés)
-├── eval/       questions d'évaluation
-└── manifest.jsonl   registre de provenance — versionné, c'est la source de vérité
+├── manifest.jsonl            registre de provenance, versionné : la source de vérité
+├── solutions/
+│   ├── _modele/              fiche vierge à copier
+│   ├── hubcity/              socle commun, lisible par toutes les solutions
+│   ├── plus/ · syswoe/ · scope/ · kiosk/
+│   │   ├── solution.yml      fiche de branchement : gestes, vocabulaire, partage, lignes rouges
+│   │   ├── documents/        textes relus, en Markdown
+│   │   ├── collections/      données à lignes : fiches (.md) ou offres (.jsonl)
+│   │   └── sources/          originaux (PDF, présentations), jamais versionnés
+├── processed/                chunks.jsonl, reconstructible avec make ingest
+├── index/                    index vectoriel en option, reconstructible
+└── eval/                     questions d'évaluation
 ```
 
-Règle : `raw/` + manifeste = vérité. Le reste se régénère avec `make ingest`.
+### Où ranger un document reçu
+
+| Ce qu'on reçoit | Où | Ensuite |
+|---|---|---|
+| Un PDF, une présentation, un document Word | `sources/` | Écrire une version Markdown relue dans `documents/` |
+| Une liste : outils, annonces, lieux, événements | `collections/` | Une ligne ou une fiche par élément |
+| Une donnée qui change chaque heure : disponibilité, remplissage | Nulle part dans `data/` | La déclarer `form: live, state: attendu` dans la fiche ; elle sera lue en direct |
+| Un document de travail d'équipe | `documents/` avec `audience: equipe` | Il reste hors des réponses au public |
+| Un document avec des noms, des soldes, des adresses | Nulle part | Section 6 |
+
+L'original n'est jamais lu par le moteur. Une personne relit la version Markdown : elle retire ce qui ne doit pas sortir et découpe en sections, car chaque section devient un passage citable.
+
+### Comment Communalis puise dans ces dossiers
+
+1. L'ingestion lit le manifeste, pas les dossiers. Un fichier non déclaré est ignoré, et `make check` le signale.
+2. Chaque passage garde sa solution, son quartier, son audience et sa licence.
+3. Une question posée dans une solution cherche dans ses passages et dans le socle HubCity.
+4. Une question posée à Communalis central cherche partout où la solution a choisi `sharing: ecosystem`.
+5. Si la réponse est ailleurs, Communalis nomme la solution et la personne décide d'élargir (doc 10, section 5).
+
+Un index unique suffit : le filtre par solution se fait à la recherche. Le corpus actuel compte quelques centaines de passages et répond en quelques millisecondes.
+
+### Documents reçus des autres équipes
+
+| Solution | Document | Ce qui en a été fait |
+|---|---|---|
+| Kiosk Kollectif | Cinq cas d'usage de l'équipe | Résumé dans `kiosk/documents/`, réservé aux équipes ; accord écrit à obtenir |
+| Kiosk Kollectif | Catalogue | Absent. Dix outils fictifs servent à la démonstration |
+| SCoPE | Synthèse du projet | Résumé dans `scope/documents/` |
+| SysWoe | Synthèse du projet | Résumé dans `syswoe/documents/` |
+
+### Situations concrètes et repères publics
+
+Chaque solution a un document `cas-concrets.md` : des situations dites avec les mots des habitants, et une réponse courte (format dans `data/solutions/README.md`, décision dans l'ADR 0011). Elles ont été rédigées par l'équipe Communalis et ne contiennent que ce que disent les synthèses. Ce qui manque est écrit dans la réponse, et fait la liste de travail des équipes :
+
+| Équipe | À fournir | À valider |
+|---|---|---|
+| SCoPE | Numéro EcoBeep, plastiques acceptés, valeur des points, conditions du kit, quartiers desservis, délai de passage | 15 situations, choix des repères publics |
+| SysWoe | Texte de la charte, démarche et frais de conversion, calcul de la fonte, critères du crédit mutuel, partenaires, calendrier des Pop Up | 14 situations |
+| Kiosk Kollectif | Adresse et horaires du conteneur, caution, règles de casse et de retard, pourcentage de la diaspora, vrai catalogue | 13 situations |
+| PLUS | Critères pour être référencé, façon de signaler un contenu ou de demander un retrait, mise en ligne d'une visite virtuelle | 11 situations |
+| Coordination HubCity | Horaires du WoeLab, présentation de HubCity | 15 situations |
+
+`scope/documents/reperes-publics.md` est à part : il résume des textes publics (décret togolais n° 2011-003 sur les sachets, rapport sur la combustion des déchets, presse) et nomme chaque source dans la réponse. Une information de presse se périme : la date est donnée, et la réponse invite à vérifier.
 
 ## 6. Niveaux de sensibilité
 
@@ -85,9 +135,9 @@ Règle : `raw/` + manifeste = vérité. Le reste se régénère avec `make inges
 
 1. Identifier la source et son propriétaire.
 2. Obtenir l'autorisation et noter la finalité.
-3. Copier le brut dans `raw/` ; calculer le hash.
-4. Remplir **immédiatement** la ligne du manifeste.
-5. Valider (`make validate`), ingérer (`make ingest`), relire 20 chunks au hasard.
+3. Ranger l'original dans `sources/` de la solution et écrire la version Markdown relue.
+4. Déclarer **immédiatement** le document : `python -m communalis.knowledge.register <fichier>` remplit le manifeste et calcule le hash.
+5. Contrôler (`make check SOLUTION=<id>`), ingérer (`make ingest`), relire 20 chunks au hasard.
 
 ## 8. Qualité et couverture
 
