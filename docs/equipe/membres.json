@@ -1,98 +1,158 @@
 [
   {
     "name": "NOUMONVI Jerry",
-    "title": "Coordination du projet",
-    "photo": "/equipe/grace-yawo.png",
-    "socials": [
-      { "platform": "github", "label": "GitHub", "url": "https://github.com/JerryJunior1" }
-    ]
+    "title": "Développeur web & IA",
+    "photo": "/equipe/jerry.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/jerry-noumonvi",
+      "instagram": null,
+      "github": "https://github.com/JerryJunior1",
+      "x": null
+    }
   },
   {
     "name": "GANFA Claudio",
-    "title": "Membre de l’équipe",
-    "photo": "/equipe/grace-yawo.png",
-    "socials": [
-      { "platform": "github", "label": "GitHub", "url": "https://github.com/hfritieux" }
-    ]
+    "title": "Robotique & IA",
+    "photo": "/equipe/claudio.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/claudio10",
+      "instagram": null,
+      "github": "https://github.com/hfritieux",
+      "x": null
+    }
   },
   {
     "name": "TOGNON Eméric",
-    "title": "Membre de l’équipe",
-    "photo": "/equipe/grace-yawo.png",
-    "socials": [
-      { "platform": "github", "label": "GitHub", "url": "https://github.com/leadertgn" }
-    ]
+    "title": "Dev web et Data Scientist",
+    "photo": "/equipe/emeric-tognon.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/tognonemeric",
+      "instagram": null,
+      "github": "https://github.com/leadertgn",
+      "x": null
+    }
   },
   {
     "name": "Cherif TENGA",
-    "title": "Coordination du projet",
-    "photo": "/equipe/grace-yawo.png",
-    "socials": [
-      { "platform": "github", "label": "GitHub", "url": "https://github.com/cherif-tg" }
-    ]
+    "title": "Data Scientist & AI Engineer",
+    "photo": "/equipe/cherif.jpeg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/cherif-tenga-070089323",
+      "instagram": null,
+      "github": "https://github.com/cherif-tg",
+      "x": null
+    }
   },
   {
     "name": "Theophile EHOKEY",
-    "title": "Membre de l’équipe",
-    "photo": "/equipe/grace-yawo.png",
-    "socials": [
-      { "platform": "github", "label": "GitHub", "url": "https://github.com/teokode-jpg" }
-    ]
+    "title": "Développeur Full stack Junior",
+    "photo": "/equipe/theophile.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/t%C3%A9ophile10",
+      "instagram": null,
+      "github": "https://github.com/teokode-jpg",
+      "x": null
+    }
   },
   {
     "name": "LOKO Modeste",
-    "title": "Membre de l’équipe",
-    "photo": "/equipe/grace-yawo.png",
-    "socials": [
-      { "platform": "github", "label": "GitHub", "url": "https://github.com/modestebryanloko" }
-    ]
+    "title": "Robotique & IA",
+    "photo": "/equipe/modeste-loko.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/modeste-loko-b427463a7",
+      "instagram": null,
+      "github": "https://github.com/modestebryanloko",
+      "x": null
+    }
   },
   {
     "name": "Zangafigué Mathias TRAORE",
-    "title": "Coordination du projet",
-    "photo": "/equipe/grace-yawo.png",
-    "socials": [
-      { "platform": "github", "label": "GitHub", "url": "https://github.com/Zangafigue" }
-    ]
+    "title": "Développeur web",
+    "photo": "/equipe/mathias.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": null,
+      "instagram": null,
+      "github": "https://github.com/Zangafigue",
+      "x": null
+    }
   },
   {
     "name": "Kouagou Rodolphe N'KOUEI",
-    "title": "Membre de l’équipe",
-    "photo": "/equipe/grace-yawo.png",
-    "socials": [
-      { "platform": "github", "label": "GitHub", "url": "https://github.com/kouagourodolphe12-sys" }
-    ]
+    "title": "Mathematics & Statistician Economist Engineer",
+    "photo": "/equipe/rodolphe.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/kouagou-rodolphe-n-kouei-21518844b",
+      "instagram": null,
+      "github": "https://github.com/kouagourodolphe12-sys",
+      "x": null
+    }
   },
   {
     "name": "ZINHOU Fréjus",
-    "title": "Membre de l’équipe",
-    "photo": "/equipe/grace-yawo.png",
-    "socials": [
-      { "platform": "github", "label": "GitHub", "url": "https://github.com/Frejus-ZINHOU" }
-    ]
+    "title": "Robotique & IA",
+    "photo": "/equipe/frejus.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/fr%C3%A9jus-zinhou-b97b9438a",
+      "instagram": null,
+      "github": "https://github.com/Frejus-ZINHOU",
+      "x": null
+    }
   },
   {
     "name": "Honorius Folly",
-    "title": "Coordination du projet",
-    "photo": "/equipe/grace-yawo.png",
-    "socials": [
-      { "platform": "github", "label": "GitHub", "url": "https://github.com/hon0design" }
-    ]
+    "title": "Designer, Brand strategist",
+    "photo": "/equipe/honorus.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/honodesign",
+      "instagram": null,
+      "github": "https://github.com/hon0design",
+      "x": null
+    }
   },
   {
     "name": "AGOSSOU-DJINOU Elisée",
-    "title": "Membre de l’équipe",
-    "photo": "/equipe/grace-yawo.png",
-    "socials": [
-      { "platform": "github", "label": "GitHub", "url": "https://github.com/AGOSSOU975" }
-    ]
+    "title": "Développeur web junior",
+    "photo": "/equipe/elisee.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/mahutin-elis%C3%A9e-agossou-djinou-37472b368",
+      "instagram": null,
+      "github": "https://github.com/AGOSSOU975",
+      "x": null
+    }
   },
   {
     "name": "YAWO Grâce SysWoe",
-    "title": "Membre de l’équipe",
-    "photo": "/equipe/grace-yawo.png",
-    "socials": [
-      { "platform": "github", "label": "GitHub", "url": "https://github.com/akogoyawograce" }
-    ]
+    "title": "Développeur web et mobile",
+    "photo": "/equipe/yawo-grace.jpeg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/yawo-grace-akogo-91075b29a",
+      "instagram": null,
+      "github": "https://github.com/akogoyawograce",
+      "x": null
+    }
+  },
+  {
+    "name": "ATAKPAH-KASSEGNE Oré",
+    "title": "Étudiante en mathématiques",
+    "photo": "/equipe/ore-grace.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/or%C3%A9-kassegne-061312372",
+      "instagram": "https://www.instagram.com/kassegneore367/",
+      "github": null,
+      "x": null
+    }
   }
 ]
