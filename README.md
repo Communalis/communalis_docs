@@ -26,6 +26,7 @@ docs/
 ├── 01…14-*.md           dossier d'étude
 ├── solutions/           un onglet par solution : syswoe/, scope/, kiosk/, plus/
 │                        (vue d'ensemble, cas d'usage, étude technique, intégration)
+├── equipe/              présentation commune des membres (profils dans membres.json)
 ├── cas-usage/           méthode et vue transverse des cas d'usage
 ├── faisabilite/         synthèse de faisabilité, socle commun, plan d'exécution
 ├── adr/                 décisions d'architecture

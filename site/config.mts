@@ -96,6 +96,7 @@ export default defineConfig({
         ],
       },
       { text: 'Conception technique', link: '/conception/', activeMatch: '^/conception/' },
+      { text: 'Équipe', link: '/equipe/' },
       { text: 'SysWoe', link: '/solutions/syswoe/', activeMatch: '^/solutions/syswoe/' },
       { text: 'SCoPE', link: '/solutions/scope/', activeMatch: '^/solutions/scope/' },
       { text: 'Kiosk Kollectif', link: '/solutions/kiosk/', activeMatch: '^/solutions/kiosk/' },
@@ -180,6 +181,7 @@ export default defineConfig({
           items: [
             { text: 'Accueil', link: '/' },
             { text: 'Guide de lecture', link: '/lire' },
+            { text: 'Équipe', link: '/equipe/' },
             { text: 'Glossaire', link: '/ressources/glossaire' },
           ],
         },

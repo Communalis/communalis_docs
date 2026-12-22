@@ -1,0 +1,98 @@
+[
+  {
+    "name": "NOUMONVI Jerry",
+    "title": "Coordination du projet",
+    "photo": "/equipe/grace-yawo.png",
+    "socials": [
+      { "platform": "github", "label": "GitHub", "url": "https://github.com/JerryJunior1" }
+    ]
+  },
+  {
+    "name": "GANFA Claudio",
+    "title": "Membre de l’équipe",
+    "photo": "/equipe/grace-yawo.png",
+    "socials": [
+      { "platform": "github", "label": "GitHub", "url": "https://github.com/hfritieux" }
+    ]
+  },
+  {
+    "name": "TOGNON Eméric",
+    "title": "Membre de l’équipe",
+    "photo": "/equipe/grace-yawo.png",
+    "socials": [
+      { "platform": "github", "label": "GitHub", "url": "https://github.com/leadertgn" }
+    ]
+  },
+  {
+    "name": "Cherif TENGA",
+    "title": "Coordination du projet",
+    "photo": "/equipe/grace-yawo.png",
+    "socials": [
+      { "platform": "github", "label": "GitHub", "url": "https://github.com/cherif-tg" }
+    ]
+  },
+  {
+    "name": "Theophile EHOKEY",
+    "title": "Membre de l’équipe",
+    "photo": "/equipe/grace-yawo.png",
+    "socials": [
+      { "platform": "github", "label": "GitHub", "url": "https://github.com/teokode-jpg" }
+    ]
+  },
+  {
+    "name": "LOKO Modeste",
+    "title": "Membre de l’équipe",
+    "photo": "/equipe/grace-yawo.png",
+    "socials": [
+      { "platform": "github", "label": "GitHub", "url": "https://github.com/modestebryanloko" }
+    ]
+  },
+  {
+    "name": "Zangafigué Mathias TRAORE",
+    "title": "Coordination du projet",
+    "photo": "/equipe/grace-yawo.png",
+    "socials": [
+      { "platform": "github", "label": "GitHub", "url": "https://github.com/Zangafigue" }
+    ]
+  },
+  {
+    "name": "Kouagou Rodolphe N'KOUEI",
+    "title": "Membre de l’équipe",
+    "photo": "/equipe/grace-yawo.png",
+    "socials": [
+      { "platform": "github", "label": "GitHub", "url": "https://github.com/kouagourodolphe12-sys" }
+    ]
+  },
+  {
+    "name": "ZINHOU Fréjus",
+    "title": "Membre de l’équipe",
+    "photo": "/equipe/grace-yawo.png",
+    "socials": [
+      { "platform": "github", "label": "GitHub", "url": "https://github.com/Frejus-ZINHOU" }
+    ]
+  },
+  {
+    "name": "Honorius Folly",
+    "title": "Coordination du projet",
+    "photo": "/equipe/grace-yawo.png",
+    "socials": [
+      { "platform": "github", "label": "GitHub", "url": "https://github.com/hon0design" }
+    ]
+  },
+  {
+    "name": "AGOSSOU-DJINOU Elisée",
+    "title": "Membre de l’équipe",
+    "photo": "/equipe/grace-yawo.png",
+    "socials": [
+      { "platform": "github", "label": "GitHub", "url": "https://github.com/AGOSSOU975" }
+    ]
+  },
+  {
+    "name": "YAWO Grâce SysWoe",
+    "title": "Membre de l’équipe",
+    "photo": "/equipe/grace-yawo.png",
+    "socials": [
+      { "platform": "github", "label": "GitHub", "url": "https://github.com/akogoyawograce" }
+    ]
+  }
+]
