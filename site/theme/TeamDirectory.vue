@@ -157,9 +157,9 @@ function availableSocials(member: Member): SocialLink[] {
       Les profils sont dans <code>docs/equipe/membres.json</code>. Les champs Facebook, LinkedIn,
       Instagram, GitHub et X sont présents pour chaque personne; gardez <code>null</code> si un
       lien n’a pas été fourni.
-      Utilisez un cadrage vertical 4:5 : placez les fichiers dans <code>docs/public/equipe/</code>
-      et indiquez leur chemin sous <code>/equipe/</code>. Ajustez <code>photoPosition</code> si un
-      visage est décentré.
+      Les portraits sont affichés en cercle; les photos carrées facilitent le cadrage.
+      Placez les fichiers dans <code>docs/public/equipe/</code> et indiquez leur chemin sous
+      <code>/equipe/</code>. Ajustez <code>photoPosition</code> si un visage est décentré.
     </p>
   </div>
 </template>
@@ -265,11 +265,13 @@ function availableSocials(member: Member): SocialLink[] {
 .portrait {
   position: relative;
   display: grid;
-  width: 100%;
+  width: min(100%, 240px);
   flex: none;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
+  margin: 16px auto 0;
   place-items: center;
   overflow: hidden;
+  border-radius: 50%;
   background: var(--team-placeholder);
 }
 
@@ -296,14 +298,16 @@ function availableSocials(member: Member): SocialLink[] {
 
 .portrait-caption {
   position: absolute;
-  right: 8px;
-  bottom: 8px;
+  bottom: 16px;
+  left: 50%;
   padding: 4px 6px;
   background: var(--team-yellow);
   color: var(--team-yellow-text);
   font-size: 9px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  transform: translateX(-50%);
+  white-space: nowrap;
 }
 
 .member-info {
