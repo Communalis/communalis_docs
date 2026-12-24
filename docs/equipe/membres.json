@@ -1,0 +1,158 @@
+[
+  {
+    "name": "NOUMONVI Jerry",
+    "title": "Développeur web & IA",
+    "photo": "/equipe/jerry.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/jerry-noumonvi",
+      "instagram": null,
+      "github": "https://github.com/JerryJunior1",
+      "x": null
+    }
+  },
+  {
+    "name": "GANFA Claudio",
+    "title": "Robotique & IA",
+    "photo": "/equipe/claudio.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/claudio10",
+      "instagram": null,
+      "github": "https://github.com/hfritieux",
+      "x": null
+    }
+  },
+  {
+    "name": "TOGNON Eméric",
+    "title": "Dev web et Data Scientist",
+    "photo": "/equipe/emeric.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/tognonemeric",
+      "instagram": null,
+      "github": "https://github.com/leadertgn",
+      "x": null
+    }
+  },
+  {
+    "name": "Cherif TENGA",
+    "title": "Data Scientist & AI Engineer",
+    "photo": "/equipe/cherif.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/cherif-tenga-070089323",
+      "instagram": null,
+      "github": "https://github.com/cherif-tg",
+      "x": null
+    }
+  },
+  {
+    "name": "Theophile EHOKEY",
+    "title": "Développeur Full stack Junior",
+    "photo": "/equipe/theophile.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/t%C3%A9ophile10",
+      "instagram": null,
+      "github": "https://github.com/teokode-jpg",
+      "x": null
+    }
+  },
+  {
+    "name": "LOKO Modeste",
+    "title": "Robotique & IA",
+    "photo": "/equipe/modeste.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/modeste-loko-b427463a7",
+      "instagram": null,
+      "github": "https://github.com/modestebryanloko",
+      "x": null
+    }
+  },
+  {
+    "name": "Zangafigué Mathias TRAORE",
+    "title": "Développeur web",
+    "photo": "/equipe/mathias.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": null,
+      "instagram": null,
+      "github": "https://github.com/Zangafigue",
+      "x": null
+    }
+  },
+  {
+    "name": "Kouagou Rodolphe N'KOUEI",
+    "title": "Mathematics & Statistician Economist",
+    "photo": "/equipe/rodolphe.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/kouagou-rodolphe-n-kouei-21518844b",
+      "instagram": null,
+      "github": "https://github.com/kouagourodolphe12-sys",
+      "x": null
+    }
+  },
+  {
+    "name": "ZINHOU Fréjus",
+    "title": "Robotique & IA",
+    "photo": "/equipe/frejus.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/fr%C3%A9jus-zinhou-b97b9438a",
+      "instagram": null,
+      "github": "https://github.com/Frejus-ZINHOU",
+      "x": null
+    }
+  },
+  {
+    "name": "Honorius Folly",
+    "title": "Designer, Brand strategist",
+    "photo": "/equipe/honorius.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/honodesign",
+      "instagram": null,
+      "github": "https://github.com/hon0design",
+      "x": null
+    }
+  },
+  {
+    "name": "AGOSSOU-DJINOU Elisée",
+    "title": "Développeur web junior",
+    "photo": "/equipe/elisee.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/mahutin-elis%C3%A9e-agossou-djinou-37472b368",
+      "instagram": null,
+      "github": "https://github.com/AGOSSOU975",
+      "x": null
+    }
+  },
+  {
+    "name": "YAWO Grâce SysWoe",
+    "title": "Développeur web et mobile",
+    "photo": "/equipe/yawo-grace.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/yawo-grace-akogo-91075b29a",
+      "instagram": null,
+      "github": "https://github.com/akogoyawograce",
+      "x": null
+    }
+  },
+  {
+    "name": "ATAKPAH-KASSEGNE Oré",
+    "title": "Étudiante en mathématiques",
+    "photo": "/equipe/ore.jpg",
+    "socials": {
+      "facebook": null,
+      "linkedin": "https://www.linkedin.com/in/or%C3%A9-kassegne-061312372",
+      "instagram": "https://www.instagram.com/kassegneore367/",
+      "github": null,
+      "x": null
+    }
+  }
+]
