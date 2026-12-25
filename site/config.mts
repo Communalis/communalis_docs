@@ -2,8 +2,8 @@ import { defineConfig } from 'vitepress'
 import path from 'node:path'
 
 // Adresse du dépôt GitHub (lien « Modifier cette page » et liens vers le code hors de docs/).
-// À définir dans Vercel : Settings › Environment Variables › DOCS_REPO_URL
-const REPO = (process.env.DOCS_REPO_URL || 'https://github.com/cherif-tg/communalis_docs').replace(/\/$/, '')
+// À définir dans Vercel ou GitHub Actions : DOCS_REPO_URL
+const REPO = (process.env.DOCS_REPO_URL || 'https://github.com/Communalis/communalis_docs').replace(/\/$/, '')
 const BRANCH = process.env.DOCS_REPO_BRANCH || 'main'
 
 // Groupe de barre latérale pour une solution : mêmes pages partout, pages propres en plus.
@@ -21,6 +21,7 @@ function solutionGroup(id: string, name: string, extra: Item[] = []) {
 }
 
 export default defineConfig({
+  base: process.env.GITHUB_ACTIONS ? '/communalis_docs/' : '/',
   lang: 'fr-FR',
   title: 'Communalis',
   titleTemplate: ':title · Communalis',
