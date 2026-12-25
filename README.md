@@ -2,7 +2,7 @@
 
 Site de documentation de **Communalis**, l'intelligence territoriale de l'écosystème HubCity (Bootcamp Communalis, WoeLab Lomé, décembre 2026) : dossier d'étude, cas d'usage PLUS et SysWoe, étude de faisabilité, conception, préparation et ressources.
 
-Construit avec [VitePress](https://vitepress.dev), déployé sur Vercel.
+Construit avec [VitePress](https://vitepress.dev), déployé sur Vercel et GitHub Pages.
 
 ## Démarrer
 
@@ -40,6 +40,10 @@ docs/
 
 1. Pousser ce dépôt sur GitHub (ligne de commande, GitHub Desktop ou glisser-déposer : aucun dossier caché n'est nécessaire).
 2. Vercel › Add New › Project › importer le dépôt › Deploy. Les réglages sont dans `vercel.json`.
+
+## Déployer sur GitHub Pages
+
+Le workflow `.github/workflows/deploy-pages.yml` vérifie la construction sur les pull requests vers `main` et publie le site après chaque push sur `main`. Dans le dépôt GitHub, choisir **Settings › Pages › Build and deployment › Source › GitHub Actions**. Le site sera disponible à l'adresse `https://communalis.github.io/communalis_docs/`.
 
 ## Licence
 
